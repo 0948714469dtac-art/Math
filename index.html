@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ภารกิจนักล่าความน่าจะเป็น | Quizizz Lab</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--cyan:#06b6d4;--paper:#f8fafc;--ink:#172033;--muted:#64748b;--green:#16a34a;--orange:#f97316}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#e0f2fe,#eef2ff 55%,#fef3c7);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.65}
+header{background:linear-gradient(120deg,#172554,#1d4ed8);color:white;padding:34px 18px;text-align:center}
+header h1{margin:0;font-size:clamp(1.7rem,5vw,2.6rem)}header p{margin:8px auto 0;max-width:760px;color:#dbeafe}
+main{max-width:980px;margin:24px auto;padding:0 14px 48px}.panel{background:white;border:1px solid #dbeafe;border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 10px 28px #1e3a8a12}
+h2{color:var(--navy);margin:0 0 12px;font-size:1.35rem}.tag{display:inline-block;background:#dbeafe;color:#1e40af;padding:3px 10px;border-radius:999px;font-size:.82rem;font-weight:700}
+.question{font-size:1.12rem;font-weight:700;background:#eff6ff;border-radius:14px;padding:16px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.option{border:2px solid #cbd5e1;background:#fff;border-radius:12px;padding:12px;text-align:center;font-size:1.1rem;cursor:pointer;font-weight:700}
+.option:hover{border-color:var(--blue);background:#eff6ff}.option.selected{border-color:var(--blue);background:#dbeafe}.option.correct{border-color:var(--green);background:#dcfce7}.option.wrong{border-color:#ef4444;background:#fee2e2}
+button{border:0;border-radius:12px;padding:11px 17px;background:var(--blue);color:white;font-weight:750;font-size:1rem;cursor:pointer}button:hover{filter:brightness(.94)}button.secondary{background:#e2e8f0;color:#172033}button.green{background:var(--green)}
+#feedback{margin-top:12px;padding:13px;border-radius:12px;background:#f1f5f9;display:none}
+.math{font-size:1.18rem;font-weight:750;color:#1d4ed8}.muted{color:var(--muted)}
+.dicearea{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px}.die{width:76px;height:76px;background:white;border:3px solid #1d4ed8;border-radius:17px;display:grid;place-items:center;font-size:2.6rem;box-shadow:0 5px 0 #bfdbfe}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.controls select{padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}.stat{background:#f1f5f9;padding:14px;border-radius:14px;text-align:center}.stat strong{display:block;font-size:1.5rem;color:#1d4ed8}
+.prompt{white-space:pre-wrap;background:#0f172a;color:#e2e8f0;padding:18px;border-radius:14px;overflow-wrap:anywhere;font-size:.94rem}
+.steps li{margin:8px 0}.note{background:#fff7ed;border-left:4px solid var(--orange);padding:12px 15px;border-radius:8px}
+footer{text-align:center;color:var(--muted);padding:10px}
+@media(max-width:560px){.panel{padding:17px}.die{width:65px;height:65px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">เกมคณิตศาสตร์ ม.ปลาย</span>
+  <h1>🎲 ภารกิจนักล่าความน่าจะเป็น</h1>
+  <p>ไขปริศนาลูกเต๋า ท้าทายความคิด แล้วทดลองสุ่มจริงในห้องทดลองดิจิทัล</p>
+</header>
+<main>
+<section class="panel">
+  <h2>ด่านที่ 1: คำถามท้าประลอง</h2>
+  <p class="question">ในการทอดลูกเต๋าเที่ยงตรงหนึ่งลูกสองครั้ง ความน่าจะเป็นที่ผลคูณของแต้มที่ขึ้นทั้งสองครั้งเป็นจำนวนเฉพาะ มีค่าเท่ากับข้อใด</p>
+  <div class="options" id="options">
+    <button class="option" data-v="1/36">ก. 1/36</button>
+    <button class="option" data-v="1/18">ข. 1/18</button>
+    <button class="option" data-v="1/12">ค. 1/12</button>
+    <button class="option" data-v="1/6">ง. 1/6</button>
+    <button class="option" data-v="7/36">จ. 7/36</button>
+  </div>
+  <button id="check">ตรวจคำตอบ</button>
+  <button class="secondary" id="show">ดูเฉลย</button>
+  <div id="feedback"></div>
+</section>
+
+<section class="panel">
+  <h2>🧪 ห้องทดลอง: จำลองการทอดลูกเต๋า 2 ครั้ง</h2>
+  <p>กดทอดเพื่อสุ่มลูกเต๋าสองครั้ง หรือเลือกจำนวนรอบเพื่อทดลองหลายครั้ง แล้วสังเกตว่าผลคูณเป็นจำนวนเฉพาะบ่อยแค่ไหน</p>
+  <div class="dicearea"><div class="die" id="die1">⚀</div><div class="die" id="die2">⚀</div></div>
+  <p style="text-align:center" id="rollText">แต้มรวมการทดลองจะแสดงที่นี่</p>
+  <div class="controls">
+    <button id="roll">🎲 ทอด 1 รอบ</button>
+    <label for="trials">จำนวนรอบทดลอง:</label>
+    <select id="trials"><option value="100">100 รอบ</option><option value="1000" selected>1,000 รอบ</option><option value="10000">10,000 รอบ</option></select>
+    <button class="green" id="run">เริ่มทดลอง</button>
+    <button class="secondary" id="reset">ล้างผล</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><span>จำนวนรอบ</span><strong id="total">0</strong></div>
+    <div class="stat"><span>ผลคูณเป็นจำนวนเฉพาะ</span><strong id="hits">0</strong></div>
+    <div class="stat"><span>ความถี่ที่ทดลองได้</span><strong id="rate">0%</strong></div>
+    <div class="stat"><span>ค่าทฤษฎี</span><strong>16.67%</strong></div>
+  </div>
+  <p class="muted">หมายเหตุ: ผลการทดลองอาจไม่เท่ากับค่าทฤษฎีเป๊ะ ๆ แต่เมื่อเพิ่มจำนวนรอบ ผลมักเข้าใกล้ 1/6 มากขึ้น</p>
+</section>
+
+<section class="panel">
+  <h2>🔎 เฉลยพร้อมแนวคิด</h2>
+  <ol>
+    <li>ทอดลูกเต๋า 2 ครั้ง มีผลลัพธ์แบบเรียงลำดับทั้งหมด 6 × 6 = <b>36 แบบ</b></li>
+    <li>ผลคูณจะเป็นจำนวนเฉพาะได้ เมื่อครั้งหนึ่งออก 1 และอีกครั้งออกจำนวนเฉพาะบนลูกเต๋า ได้แก่ 2, 3 หรือ 5</li>
+    <li>ผลลัพธ์ที่เข้าเงื่อนไขคือ (1,2), (1,3), (1,5), (2,1), (3,1), (5,1) รวม <b>6 แบบ</b></li>
+  </ol>
+  <p class="math">P(A) = จำนวนผลลัพธ์ที่ต้องการ ÷ จำนวนผลลัพธ์ทั้งหมด = 6/36 = 1/6</p>
+  <p><b>คำตอบ: ข้อ ง. 1/6</b></p>
+  <div class="note">จำไว้: จำนวนเฉพาะคือจำนวนเต็มบวกที่มากกว่า 1 และมีตัวหารบวกเพียง 2 จำนวน คือ 1 และตัวมันเอง ดังนั้น 1 ไม่ใช่จำนวนเฉพาะ</div>
+</section>
+
+<section class="panel">
+  <h2>🪄 Prompt สำหรับนำไปสร้างเกมใน Quizizz</h2>
+  <p>คัดลอกข้อความด้านล่าง แล้วนำไปวางใน AI ที่ช่วยสร้างคำถามหรือสื่อการเรียนรู้ จากนั้นตรวจสอบความถูกต้องก่อนนำเข้า Quizizz</p>
+  <div class="prompt" id="promptText">คุณคือผู้เชี่ยวชาญด้านการออกแบบเกมการศึกษาและครูคณิตศาสตร์ระดับมัธยมศึกษาตอนปลาย
+
+โปรดสร้างเกมตอบคำถามออนไลน์สำหรับใช้ใน Quizizz จากโจทย์ต่อไปนี้
+
+โจทย์: “ในการทอดลูกเต๋าเที่ยงตรงหนึ่งลูกสองครั้ง ความน่าจะเป็นที่ผลคูณของแต้มที่ขึ้นทั้งสองครั้งเป็นจำนวนเฉพาะ มีค่าเท่ากับข้อใด”
+ตัวเลือก:
+ก. 1/36
+ข. 1/18
+ค. 1/12
+ง. 1/6
+จ. 7/36
+
+เฉลยที่ถูกต้อง: ง. 1/6
+
+แนวคิดเฉลย: ผลลัพธ์ทั้งหมดมี 6 × 6 = 36 แบบ ผลคูณเป็นจำนวนเฉพาะเมื่อผลการทอดเป็น (1,2), (1,3), (1,5), (2,1), (3,1), (5,1) มี 6 แบบ ดังนั้นความน่าจะเป็นเท่ากับ 6/36 = 1/6
+
+ข้อกำหนดการออกแบบ:
+1. สร้างคำถามปรนัย 5 ตัวเลือก จำนวน 1 ข้อ โดยคงข้อความโจทย์และตัวเลือกตามต้นฉบับ
+2. กำหนดเวลาตอบประมาณ 45–60 วินาที และเปิดระบบคะแนน/จัดอันดับเพื่อเพิ่มความสนุก
+3. ใช้ธีม “ภารกิจนักล่าความน่าจะเป็น” มีภารกิจ คะแนน โบนัส และข้อความให้กำลังใจ
+4. หลังตอบ ให้แสดงเฉลยพร้อมอธิบายเหตุผลทีละขั้น ไม่แสดงเพียงตัวเลือกที่ถูก
+5. เพิ่มคำถามสะท้อนความเข้าใจหรือกิจกรรมต่อยอดหลังเกมได้ แต่ห้ามเปลี่ยนเฉลยของโจทย์หลัก
+6. ใช้ภาษาไทยที่เหมาะกับนักเรียน ม.ปลาย อ่านง่าย กระชับ และถูกต้องทางคณิตศาสตร์
+7. ส่งออกคำถามในรูปแบบที่สามารถคัดลอกไปสร้างใน Quizizz ได้ พร้อมระบุคำตอบที่ถูกต้องอย่างชัดเจน</div>
+  <button id="copy">คัดลอก Prompt</button>
+</section>
+
+<section class="panel">
+  <h2>🚀 วิธีนำ Prompt ไปใช้และสร้างเกม Quizizz เบื้องต้น</h2>
+  <ol class="steps">
+    <li><b>คัดลอก Prompt</b> จากกรอบด้านบน แล้วนำไปวางใน AI เพื่อให้ช่วยจัดรูปแบบคำถามและคำอธิบาย</li>
+    <li><b>ตรวจคำตอบ</b> ให้แน่ใจว่าเฉลยคือ 1/6 และเหตุผลนับผลลัพธ์ที่เข้าเงื่อนไขได้ 6 จาก 36 แบบ</li>
+    <li><b>เข้าเว็บไซต์ Quizizz</b> ที่ <a href="https://quizizz.com/" target="_blank" rel="noopener">quizizz.com</a> แล้วเข้าสู่ระบบผู้ใช้ครู/ผู้สร้าง</li>
+    <li><b>สร้างแบบทดสอบ</b> เลือกสร้าง Quiz/Assessment แล้วเพิ่มคำถามแบบ Multiple Choice</li>
+    <li><b>ใส่โจทย์และตัวเลือก</b> เพิ่มตัวเลือกทั้ง 5 ข้อ กำหนด “ง. 1/6” เป็นคำตอบที่ถูกต้อง และใส่คำอธิบายเฉลย</li>
+    <li><b>ตั้งค่าเกม</b> กำหนดเวลาประมาณ 45–60 วินาที เปิดคะแนนและการจัดอันดับตามความเหมาะสม แล้วเลือกธีมให้สนุก</li>
+    <li><b>ทดลองเล่น</b> Preview ตรวจคำผิดและเฉลย จากนั้นกดเริ่มกิจกรรมหรือมอบหมายให้ผู้เรียนเข้าร่วมด้วยรหัสเกม/ลิงก์ที่ระบบแสดง</li>
+  </ol>
+  <p class="note">ชื่อเมนูและขั้นตอนบน Quizizz อาจเปลี่ยนตามการอัปเดตและประเภทบัญชี ให้ยึดหน้าจอจริงของเว็บไซต์เป็นหลัก</p>
+</section>
+<footer>สร้างเพื่อการเรียนรู้เรื่องความน่าจะเป็น • ลองคิดก่อนดูเฉลย แล้วทดลองเพื่อพิสูจน์แนวคิด</footer>
+</main>
+<script>
+const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+let chosen=null, total=0, hits=0;
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.option').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));
+  b.classList.add('selected'); chosen=b.dataset.v;
+}));
+function isPrime(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true}
+function update(){ $('total').textContent=total.toLocaleString('th-TH');$('hits').textContent=hits.toLocaleString('th-TH');$('rate').textContent=total?(hits/total*100).toFixed(2)+'%':'0%';}
+function oneRoll(){
+ const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);
+ $('die1').textContent=faces[a-1];$('die2').textContent=faces[b-1];
+ const prime=isPrime(a*b);total++;if(prime)hits++;update();
+ $('rollText').textContent=`ได้ ${a} และ ${b} → ผลคูณ ${a*b} ${prime?'เป็นจำนวนเฉพาะ ✓':'ไม่เป็นจำนวนเฉพาะ'}`;
+}
+$('roll').onclick=oneRoll;
+$('run').onclick=()=>{
+ const n=Number($('trials').value);
+ for(let i=0;i<n;i++){const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);total++;if(isPrime(a*b))hits++;}
+ $('die1').textContent='🎲';$('die2').textContent='🎲';
+ $('rollText').textContent=`ทดลองเพิ่ม ${n.toLocaleString('th-TH')} รอบเรียบร้อยแล้ว`;
+ update();
+};
+$('reset').onclick=()=>{total=0;hits=0;$('die1').textContent='⚀';$('die2').textContent='⚀';$('rollText').textContent='ล้างผลการทดลองแล้ว';update();};
+$('check').onclick=()=>{
+ const f=$('feedback');f.style.display='block';
+ if(!chosen){f.textContent='เลือกคำตอบก่อนนะ แล้วกดตรวจคำตอบอีกครั้ง';return;}
+ if(chosen==='1/6'){f.innerHTML='<b style="color:#15803d">ถูกต้อง! เก่งมาก 🎉</b><br>มีผลลัพธ์ที่เข้าเงื่อนไข 6 แบบ จากทั้งหมด 36 แบบ จึงได้ 6/36 = 1/6';}
+ else{f.innerHTML='<b style="color:#b91c1c">ยังไม่ถูก ลองคิดอีกครั้งนะ</b><br>คำใบ้: ผลคูณเป็นจำนวนเฉพาะได้เมื่อมีแต้ม 1 หนึ่งครั้ง และอีกครั้งเป็น 2, 3 หรือ 5';}
+};
+$('show').onclick=()=>{$('feedback').style.display='block';$('feedback').innerHTML='<b>เฉลย: ง. 1/6</b><br>ผลลัพธ์ที่เข้าเงื่อนไขมี 6 แบบ จากทั้งหมด 36 แบบ ดังนั้น P(A) = 6/36 = 1/6';};
+$('copy').onclick=async()=>{
+ const t=$('promptText').textContent;
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='คัดลอกแล้ว ✓';}
+ catch(e){const r=document.createRange();r.selectNodeContents($('promptText'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='เลือกข้อความแล้ว กดคัดลอก';}
+};
+</script>
+</body>
+</html>
